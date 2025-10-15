@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حدسیا - پلتفرم پیش‌بینی و سرگرمی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+        body { font-family: 'Vazirmatn', sans-serif; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-black mb-4">🎯 حدسیا</h1>
+                <p class="text-xl mb-8 opacity-90">مهارت پیش‌بینی‌ات رو محک بزن و پول دربیار!</p>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- Hero Video/Image placeholder -->
+                    <div class="bg-white/20 rounded-xl p-8 mb-8 float-animation">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div class="bg-white/30 rounded-lg p-4">
+                                <div class="text-3xl mb-2">💵</div>
+                                <div class="font-semibold">قیمت دلار</div>
+                            </div>
+                            <div class="bg-white/30 rounded-lg p-4">
+                                <div class="text-3xl mb-2">🪙</div>
+                                <div class="font-semibold">بیت کوین</div>
+                            </div>
+                            <div class="bg-white/30 rounded-lg p-4">
+                                <div class="text-3xl mb-2">🏅</div>
+                                <div class="font-semibold">طلا</div>
+                            </div>
+                            <div class="bg-white/30 rounded-lg p-4">
+                                <div class="text-3xl mb-2">⚽</div>
+                                <div class="font-semibold">فوتبال</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-yellow-400 text-gray-900 px-12 py-4 rounded-full text-xl font-bold hover:bg-yellow-300 transition-all pulse-btn shadow-lg">
+                        🚀 همین الان شروع کن!
+                    </button>
+                    
+                    <div class="mt-4 text-sm opacity-90">
+                        ✅ رایگان شروع کن • ✅ بدون نیاز به ثبت‌نام پیچیده • ✅ پرداخت آسان
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8">
+                    <div class="text-4xl font-black text-blue-600 mb-2">1000+</div>
+                    <div class="text-gray-700 font-semibold">کاربر فعال</div>
+                    <div class="text-sm text-gray-600 mt-2">روزانه در حال بازی</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8">
+                    <div class="text-4xl font-black text-green-600 mb-2">۲.۵M</div>
+                    <div class="text-gray-700 font-semibold">تومن برداشت</div>
+                    <div class="text-sm text-gray-600 mt-2">در هفته گذشته</div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8">
+                    <div class="text-4xl font-black text-purple-600 mb-2">۹۲٪</div>
+                    <div class="text-gray-700 font-semibold">رضایت کاربران</div>
+                    <div class="text-sm text-gray-600 mt-2">بر اساس نظرسنجی</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">🎮 چطور کار می‌کنه؟</h2>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">1</div>
+                        <h3 class="text-xl font-bold mb-4">💳 شارژ سکه</h3>
+                        <p class="text-gray-600">با چند کلیک ساده، سکه‌هات رو شارژ کن. از ۱۰ هزار تومن شروع کن!</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">2</div>
+                        <h3 class="text-xl font-bold mb-4">🎯 پیش‌بینی کن</h3>
+                        <p class="text-gray-600">قیمت دلار، بیت کوین، طلا یا نتیجه فوتبال رو پیش‌بینی کن. مهارتت رو نشون بده!</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-purple-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">3</div>
+                        <h3 class="text-xl font-bold mb-4">💰 پول دربیار</h3>
+                        <p class="text-gray-600">درست حدس زدی؟ سود ۸۰٪ تا ۲۵۰٪! برداشتت رو تا 2 ساعت دریافت کن.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">⭐ چرا حدسیا؟</h2>
+            
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex items-start space-x-4 space-x-reverse">
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <div class="text-2xl">⚡</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">پردازش فوری</h3>
+                        <p class="text-gray-600">شارژ در 30 ثانیه، برداشت در کمتر از 2 ساعت</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4 space-x-reverse">
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <div class="text-2xl">🔒</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">کاملاً امن</h3>
+                        <p class="text-gray-600">درگاه‌های بانکی معتبر و رمزگذاری کامل</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4 space-x-reverse">
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <div class="text-2xl">📱</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">بدون نصب اپ</h3>
+                        <p class="text-gray-600">مستقیم در تلگرام بازی کن، هیچ اپ اضافی نصب نکن</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4 space-x-reverse">
+                    <div class="bg-yellow-100 p-3 rounded-lg">
+                        <div class="text-2xl">🏆</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">جوایز هفتگی</h3>
+                        <p class="text-gray-600">مسابقات ویژه و جوایز نقدی برای بهترین‌ها</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">💬 نظر کاربران</h2>
+            
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                        <div class="mr-3">
+                            <div class="font-semibold">احمد م.</div>
+                            <div class="text-sm text-gray-500">کاربر 3 ماهه</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"تو این 3 ماه بیش از 800 هزار تومن سود کردم! خیلی راحت و سرگرم‌کننده‌ست."</p>
+                    <div class="mt-4 text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold">س</div>
+                        <div class="mr-3">
+                            <div class="font-semibold">سارا ح.</div>
+                            <div class="text-sm text-gray-500">کاربر جدید</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"اولش شک داشتم ولی الان مطمئنم. پرداخت‌ها سریع و بدون مشکل انجام میشه."</p>
+                    <div class="mt-4 text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">م</div>
+                        <div class="mr-3">
+                            <div class="font-semibold">محمد ک.</div>
+                            <div class="text-sm text-gray-500">کاربر VIP</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"عاشق بازی فوتبالشم! همیشه نتایج لیگ رو درست پیش‌بینی می‌کنم 😄"</p>
+                    <div class="mt-4 text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">🚀 آماده‌ای شروع کنی؟</h2>
+            <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                همین الان وارد دنیای هیجان‌انگیز پیش‌بینی بشو و مهارت‌هات رو به پول تبدیل کن!
+            </p>
+            
+            <div class="max-w-lg mx-auto mb-8">
+                <div class="bg-white/20 rounded-xl p-6">
+                    <div class="text-2xl font-bold mb-2">🎁 پیشنهاد ویژه</div>
+                    <div class="text-lg">اولین شارژ ۲۰٪ بونوس!</div>
+                    <div class="text-sm opacity-80 mt-1">فقط برای 100 کاربر اول</div>
+                </div>
+            </div>
+            
+            <button class="bg-yellow-400 text-gray-900 px-16 py-5 rounded-full text-2xl font-bold hover:bg-yellow-300 transition-all shadow-xl">
+                بزن بریم! 🎯
+            </button>
+            
+            <div class="mt-6 text-sm opacity-90">
+                ✅ رایگان شروع کن • ✅ ۳۰ روز ضمانت بازگشت • ✅ پشتیبانی 24/7
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">🎯 حدسیا</h3>
+                    <p class="text-gray-400 text-sm">پلتفرم پیش‌بینی و سرگرمی که مهارت‌هات رو به پول تبدیل می‌کنه!</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">دسترسی سریع</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">🎮 شروع بازی</a></li>
+                        <li><a href="#" class="hover:text-white">💰 قیمت‌گذاری</a></li>
+                        <li><a href="#" class="hover:text-white">📊 آمار بازار</a></li>
+                        <li><a href="#" class="hover:text-white">🏆 رنکینگ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">پشتیبانی</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">❓ سوالات متداول</a></li>
+                        <li><a href="#" class="hover:text-white">📞 تماس با ما</a></li>
+                        <li><a href="#" class="hover:text-white">📋 قوانین</a></li>
+                        <li><a href="#" class="hover:text-white">🔒 حریم خصوصی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">همراه ما باشید</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-sm text-gray-400 hover:text-white">📱 کانال تلگرام</a>
+                        <a href="#" class="block text-sm text-gray-400 hover:text-white">📷 اینستاگرام</a>
+                        <a href="#" class="block text-sm text-gray-400 hover:text-white">🐦 توییتر</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-400">
+                © 1403 حدسیا. تمامی حقوق محفوظ است. | طراحی و توسعه با ❤️
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>حدسیا - بازی پیش‌بینی قیمت</title>
+    
+    <!-- Telegram Web App Script -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>در حال بارگذاری...</p>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app" style="display: none;">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span id="user-initial">ک</span>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="user-name">کاربر</h3>
+                        <div class="coin-balance">
+                            <span class="coin-icon">💰</span>
+                            <span id="user-coins">0</span>
+                            <span>سکه</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="refresh-btn" id="refresh-btn" onclick="refreshGameData()">
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Games Grid -->
+        <main class="main-content">
+            <section class="games-section">
+                <h2 class="section-title">بازی‌های موجود</h2>
+                
+                <div class="games-grid">
+                    
+                    <!-- Dollar Game (Active) -->
+                    <div class="game-card active" data-game="dollar" id="dollar-game">
+                        <div class="game-header">
+                            <div class="game-icon">💵</div>
+                            <div class="game-title">
+                                <h3>دلار آمریکا</h3>
+                                <p class="game-subtitle">USD/IRR</p>
+                            </div>
+                            <div class="game-status active">
+                                <span class="status-dot"></span>
+                                <span>فعال</span>
+                            </div>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="current-price">
+                                <span class="price-label">قیمت فعلی</span>
+                                <div class="price-value">
+                                    <span id="dollar-price">110,500</span>
+                                    <span class="currency">تومان</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-info">
+                            <div class="info-item">
+                                <span class="info-icon">⏰</span>
+                                <span class="info-label">زمان باقی‌مانده:</span>
+                                <span class="info-value" id="dollar-timer">--:--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">👥</span>
+                                <span class="info-label">شرکت‌کنندگان:</span>
+                                <span class="info-value" id="dollar-participants">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-section" id="dollar-prediction">
+                            <div class="prediction-prompt">
+                                <p>پیش‌بینی کنید قیمت دلار بالا می‌رود یا پایین؟</p>
+                            </div>
+                            
+                            <div class="prediction-buttons">
+                                <button class="prediction-btn up" data-prediction="up">
+                                    <span class="btn-icon">📈</span>
+                                    <span class="btn-text">بالا می‌رود</span>
+                                </button>
+                                <button class="prediction-btn down" data-prediction="down">
+                                    <span class="btn-icon">📉</span>
+                                    <span class="btn-text">پایین می‌آید</span>
+                                </button>
+                            </div>
+                            
+                            <div class="bet-amount-section" style="display: none;">
+                                <p class="bet-prompt">مقدار شرط را انتخاب کنید:</p>
+                                <div class="bet-buttons">
+                                    <button class="bet-btn" data-amount="10">
+                                        <span class="bet-amount">10</span>
+                                        <span class="bet-unit">سکه</span>
+                                    </button>
+                                    <button class="bet-btn" data-amount="25">
+                                        <span class="bet-amount">25</span>
+                                        <span class="bet-unit">سکه</span>
+                                    </button>
+                                    <button class="bet-btn" data-amount="50">
+                                        <span class="bet-amount">50</span>
+                                        <span class="bet-unit">سکه</span>
+                                    </button>
+                                </div>
+                                <div class="bet-info">
+                                    <span class="multiplier">ضریب برد: 1.8x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bitcoin Game (Coming Soon) -->
+                    <div class="game-card coming-soon" data-game="bitcoin">
+                        <div class="game-header">
+                            <div class="game-icon">₿</div>
+                            <div class="game-title">
+                                <h3>بیت کوین</h3>
+                                <p class="game-subtitle">BTC/USD</p>
+                            </div>
+                            <div class="game-status coming-soon">
+                                <span class="status-dot"></span>
+                                <span>بزودی</span>
+                            </div>
+                        </div>
+                        
+                        <div class="coming-soon-content">
+                            <p>این بازی بزودی فعال می‌شود!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Gold Game (Coming Soon) -->
+                    <div class="game-card coming-soon" data-game="gold">
+                        <div class="game-header">
+                            <div class="game-icon">🥇</div>
+                            <div class="game-title">
+                                <h3>طلا</h3>
+                                <p class="game-subtitle">Gold/USD</p>
+                            </div>
+                            <div class="game-status coming-soon">
+                                <span class="status-dot"></span>
+                                <span>بزودی</span>
+                            </div>
+                        </div>
+                        
+                        <div class="coming-soon-content">
+                            <p>این بازی بزودی فعال می‌شود!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Football Game (Coming Soon) -->
+                    <div class="game-card coming-soon" data-game="football">
+                        <div class="game-header">
+                            <div class="game-icon">⚽</div>
+                            <div class="game-title">
+                                <h3>فوتبال</h3>
+                                <p class="game-subtitle">نتیجه بازی‌ها</p>
+                            </div>
+                            <div class="game-status coming-soon">
+                                <span class="status-dot"></span>
+                                <span>بزودی</span>
+                            </div>
+                        </div>
+                        
+                        <div class="coming-soon-content">
+                            <p>این بازی بزودی فعال می‌شود!</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- User Status Section -->
+            <section class="status-section" id="status-section" style="display: none;">
+                <div class="status-card">
+                    <h3>وضعیت شرط شما</h3>
+                    <div class="status-content" id="status-content">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Info -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="app-info">🎯 حدسیا - بازی پیش‌بینی قیمت</p>
+                <p class="version">نسخه 1.0</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تأیید پیش‌بینی</h3>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-details">
+                    <div class="detail-row">
+                        <span class="label">بازی:</span>
+                        <span class="value" id="confirm-game">دلار آمریکا</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">پیش‌بینی:</span>
+                        <span class="value" id="confirm-prediction">بالا می‌رود</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">مقدار شرط:</span>
+                        <span class="value" id="confirm-amount">25 سکه</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">برد احتمالی:</span>
+                        <span class="value highlight" id="confirm-potential">45 سکه</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeConfirmationModal()">انصراف</button>
+                <button class="btn btn-primary" onclick="confirmPrediction()">تأیید</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✅ پیش‌بینی ثبت شد</h3>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <p>پیش‌بینی شما با موفقیت ثبت شد!</p>
+                    <p>نتیجه بعد از پایان زمان بازی اعلام می‌شود.</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeSuccessModal()">باشه</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>❌ خطا</h3>
+            </div>
+            <div class="modal-body">
+                <div class="error-message">
+                    <p id="error-text">خطایی رخ داده است.</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeErrorModal()">باشه</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
